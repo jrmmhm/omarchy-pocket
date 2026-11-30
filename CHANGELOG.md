@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **No more binding loop warning at startup with the tray as a member.** With
+  `omarchy.tray` tucked away and a widget in the tray's drawer, the shell
+  logged `Binding loop detected for property "resolution"` at every start
+  ([#35](https://github.com/jrmmhm/omarchy-pocket/issues/35)). Only the log
+  was affected; the pocket folded and unfolded normally.
+  [Decision 0029](docs/decisions/0029-the-hide-waits-for-the-resolution.md)
+  owns the details.
+
 ### Security
 
 - **`tests/live.sh --full` keeps `shell.json` private.** It used to leave a
