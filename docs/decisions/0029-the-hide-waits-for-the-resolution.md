@@ -87,6 +87,11 @@ the old code its checks passed and four stages logged the binding loop (the
 tray alone does not), which `tests/qml/run.sh` fails on.
 `tests/qml/neighbourhood.qml` asks for the hidden member one step later.
 
+Measured live on Omarchy 4.5.0, on eDP-1, with `omarchy.tray` made a member and
+`omarchy.keyboard-layout` moved into the `tray` section for the run: the old
+code logged the loop 12 times at start, the fix not once. Folding, unfolding
+and opening the drawer while the pocket was open looked unchanged.
+
 **Left open.**
 
 - During the turn before the hide, a slot of a section laid out by a
