@@ -1654,7 +1654,12 @@ BarWidget {
 
     // The extent has already shrunk to nothing by now; hiding the members only
     // takes them out of the bar's hit testing and geometry reports.
-    if (!root.expanded && root.revealProgress <= 0.001) root.hideDriven()
+    //
+    // Later rather than now, because this runs inside `resolution`'s own
+    // change handler, and the host answers a hidden slot at once: the tray
+    // takes its drawer's slots down, blanking names `resolution` has just
+    // read, which re-entered the binding (issue #35, docs/decisions/0029).
+    Qt.callLater(root.hideDriven)
   }
 
   // --------------------------------------------------------------- effect
@@ -1731,7 +1736,9 @@ BarWidget {
                         || holder instanceof ColumnLayout)
   }
 
+  // Asked again when it runs: the pocket may have opened in the meantime.
   function hideDriven() {
+    if (root.expanded || root.revealProgress > 0.001) return
     for (var i = 0; i < root.driven.length; i++) {
       if (root.isHeld(root.driven[i])) continue
       root.setSlotVisible(root.driven[i], false)

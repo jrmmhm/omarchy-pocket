@@ -373,8 +373,6 @@ QtObject {
       harness.pocket.ownSlot === harness.slotFor("jrmmhm.pocket"), true)
     harness.check("and it drives its four members",
       harness.pocket.driven.length, 4)
-    harness.check("which it has hidden, because nothing is hovering it",
-      harness.slotFor("omaplug").visible, false)
   }
 
   // A widget that is not a member, arriving while the pocket is closed. The
@@ -382,6 +380,11 @@ QtObject {
   // mark and the bar names their shared gap by that widget — the near half of
   // the mark, which used to answer "none".
   function sweepCollapsed() {
+    // Asked a step after build(), not inside it: the pocket hides its members
+    // a turn after it takes them over (docs/decisions/0029).
+    harness.check("which it has hidden, because nothing is hovering it",
+      harness.slotFor("omaplug").visible, false)
+
     harness.layout()
     var mark = harness.slotFor("jrmmhm.pocket")
     harness.check("the collapsed run leaves the mark against its outer neighbour",
