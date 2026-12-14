@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The README is short again.** It now covers what Pocket does, how to install
+  and use it, and the few things worth knowing, in the shape larger projects
+  use. Everything it said before is kept, word for word, in
+  [the guide](docs/guide.md) and in [docs/development.md](docs/development.md).
+
 ### Fixed
 
 - **No more binding loop warning at startup with the tray as a member.** With
