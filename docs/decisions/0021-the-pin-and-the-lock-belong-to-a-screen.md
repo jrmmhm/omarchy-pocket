@@ -2,11 +2,13 @@
 
 - Status: accepted; the residual write race and the unplug are measured in
   [0022](0022-every-screen-tested-and-the-panel-a-keybinding-opens.md), which
-  corrects the race's mechanism below
+  corrects the race's mechanism below. The tooltip no longer says "on this
+  screen": amended by [0030](0030-the-tooltip-says-it-in-two-lines.md)
 - Date: 2026-10-05
 - Supersedes the part of [0020](0020-a-right-click-locks-the-pocket-shut.md)
   that says where the lock lives and that it holds on every screen. What the
-  clicks do, the fold and the tooltip's shape stay 0020's
+  clicks do and the fold stay 0020's; the tooltip's shape is
+  [0030](0030-the-tooltip-says-it-in-two-lines.md)'s
 - Writes through the path [0019](0019-the-inline-write-starts-from-the-injected-settings.md)
   fixed, and answers the stale list of [0018](0018-the-fan-out-follows-the-bar-not-the-list.md)
   for the two new keys

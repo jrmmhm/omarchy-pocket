@@ -311,41 +311,47 @@ QtObject {
 
     var tooltip = Model.describe({ members: ["omarchy.audio"], rejected: rejected })
     check("V4 lets no markup character through", /[<>&]/.test(tooltip), false)
-    // Four of Pocket's own: the first line, the two click hints, the rejected ids.
-    check("V4 lets a value forge no line", tooltip.split("\n").length, 4)
+    // Three of Pocket's own: the first line, the click hints, the rejected ids.
+    check("V4 lets a value forge no line", tooltip.split("\n").length, 3)
 
     // The click hints, in the engine the bar runs.
     // tests/model-test.js owns the reasoning per case.
     check("V4 explains both clicks",
           Model.describe({ members: ["a", "b"] }),
-          "Pocket holding 2 widgets\nLeft click: pin it open on this screen\nRight click: lock it shut on this screen")
+          "Pocket · 2 widgets\nLMB pin · RMB lock")
     check("V4 describes a locked pocket",
           Model.describe({ members: ["a", "b"], locked: true }),
-          "Pocket locked shut — holding 2 widgets\nLeft click: pin it open on this screen\nRight click: unlock")
+          "Pocket locked · 2 widgets\nLMB pin · RMB unlock")
     check("V4 lets the pin win the first line and keeps the unlock",
           Model.describe({ members: ["a"], expanded: true, pinned: true, locked: true }),
-          "Pocket pinned open\nLeft click: release the pin\nRight click: unlock")
+          "Pocket pinned open\nLMB unpin · RMB unlock")
     check("V4 leaves the right click out where Pocket may not write",
           Model.describe({ members: ["a"], lockable: false }),
-          "Pocket holding 1 widget\nLeft click: pin it open on this screen")
+          "Pocket · 1 widget\nLMB pin")
+    check("V4 leaves out the unlock of a hand-set lock where Pocket may not write",
+          Model.describe({ members: ["a"], locked: true, lockable: false }),
+          "Pocket locked · 1 widget\nLMB pin")
     check("V4 keeps the hints ahead of every problem line",
-          Model.describe({ members: ["a", "b"], missing: ["b"] }).split("\n").slice(1, 4).join("|"),
-          "Left click: pin it open on this screen|Right click: lock it shut on this screen|Not on this bar: b")
+          Model.describe({ members: ["a", "b"], missing: ["b"] }).split("\n").slice(1, 3).join("|"),
+          "LMB pin · RMB lock|Not on this bar: b")
     check("V4 says a locked pocket of one is singular",
           Model.describe({ members: ["a"], locked: true }).split("\n")[0],
-          "Pocket locked shut — holding 1 widget")
+          "Pocket locked · 1 widget")
     check("V4 offers no clicks on an empty pocket",
-          Model.describe({ members: [] }).indexOf("click"), -1)
+          Model.describe({ members: [] }),
+          "Pocket is empty — drag a widget onto it, or set `members` on its bar entry")
     check("V4 offers no clicks on an unusable pocket",
-          Model.describe({ members: ["a"], missing: ["a"] }).indexOf("click"), -1)
+          Model.describe({ members: ["a"], missing: ["a"] }),
+          "Pocket holding nothing — none of the widgets it names can be used\nNot on this bar: a")
     check("V4 still offers the unlock on a locked unusable pocket",
-          Model.describe({ members: ["a"], missing: ["a"], locked: true })
-            .indexOf("Right click: unlock") !== -1, true)
+          Model.describe({ members: ["a"], missing: ["a"], locked: true }).split("\n")[1],
+          "LMB pin · RMB unlock")
     check("V4 still offers the release on a pinned empty pocket",
-          Model.describe({ members: [], pinned: true }).indexOf("Left click: release the pin") !== -1,
-          true)
+          Model.describe({ members: [], pinned: true }).split("\n")[1],
+          "LMB unpin · RMB lock")
     check("V4 offers no clicks without a known screen",
-          Model.describe({ members: ["a"], surfaceUnknown: true, locked: true }).indexOf("click"), -1)
+          Model.describe({ members: ["a"], surfaceUnknown: true, locked: true }),
+          "Pocket cannot tell which screen it is on — it is hiding nothing")
 
     // Per-screen state, in the engine the bar runs. tests/model-test.js owns
     // the reasoning per case; the lists here arrive as the sequence type a
