@@ -5,7 +5,8 @@
   are per-screen settings now. "A member's panel opened by keybinding" opened
   nothing on Omarchy 4.0.3+ until
   [0022](0022-every-screen-tested-and-the-panel-a-keybinding-opens.md), which
-  measured and fixed it
+  measured and fixed it. The tooltip's wording below is amended by
+  [0030](0030-the-tooltip-says-it-in-two-lines.md): both clicks share one line
 - Date: 2026-10-05
 - Answers [#20](https://github.com/jrmmhm/omarchy-pocket/issues/20)
 - Gives the pin's reason for staying unwritten

@@ -52,7 +52,7 @@ Rejected by the owner as still too long.
 | open | `Pocket open` | `LMB pin · RMB lock` |
 | pinned | `Pocket pinned open` | `LMB unpin · RMB lock` |
 | locked | `Pocket locked · 2 widgets` | `LMB pin · RMB unlock` |
-| may not write | unchanged | `LMB pin` |
+| may not write | unchanged | `LMB pin`, or `LMB unpin` when pinned |
 
 The empty, unusable and unknown-screen first lines are unchanged, and so are
 the conditions under which the hint line appears at all.
