@@ -1120,8 +1120,8 @@ function describe(state) {
   var unknown = s.surfaceUnknown === true
 
   // What the pocket actually holds, not what it was asked to hold. Counting the
-  // configuration would let the first line say "holding 3 widgets" directly
-  // above three lines explaining that none of them could be used — and this
+  // configuration would let the first line say "3 widgets" directly above
+  // three lines explaining that none of them could be used — and this
   // tooltip is the only place any of that surfaces.
   var held = unknown ? 0 : Math.max(0, members.length - missing.length - anchored.length)
   var lines = []
