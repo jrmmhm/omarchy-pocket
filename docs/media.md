@@ -44,7 +44,7 @@ like this before you do, so a re-shoot shows the same picture as the last one.
 | Bar | `position = top`, 26 logical px tall (the default), `[font] base-size = 12`, `background = opaque` for the takes |
 | Bar font | JetBrainsMono Nerd Font; the mark is `U+F01D9` laid flat when folded and upright when open ([decision 0026](decisions/0026-omarchy-4-5-and-the-fold-off-the-run.md)) |
 | Theme | `solace-sunset`: `accent #eb5864`, `foreground #f2e0c8`, `background #1c1d36`. Set for the takes and reverted afterwards. |
-| Pocket | 0.7.0 with the unreleased two-line tooltip (branch `feat/tooltip-two-lines`), in `right`, three members, all on the bar |
+| Pocket | 0.7.1, the release that brought the two-line tooltip, in `right`, three members, all on the bar |
 
 The theme matters more than it looks. `bar.active` is generated from the theme's
 red and `Color.accent` from its accent, and in this one both are `#eb5864`, so

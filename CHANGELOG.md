@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] — 2026-12-15
+
+A shorter tooltip, a quiet startup log with the tray as a member, and new
+recordings in the README that show three members and the new tooltip.
+
 ### Changed
 
 - **The tooltip is two lines instead of three.** It reads `Pocket · 2 widgets`
@@ -18,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and use it, and the few things worth knowing, in the shape larger projects
   use. Everything it said before is kept, word for word, in
   [the guide](docs/guide.md) and in [docs/development.md](docs/development.md).
+  Its recordings are re-shot with three members and the new tooltip, as
+  [docs/media.md](docs/media.md) describes.
 
 ### Fixed
 
@@ -715,7 +722,8 @@ owns the measurements.
 - A tooltip that names every member it could not find, could not use, or would
   not touch.
 
-[Unreleased]: https://github.com/jrmmhm/omarchy-pocket/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/jrmmhm/omarchy-pocket/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/jrmmhm/omarchy-pocket/releases/tag/v0.7.1
 [0.7.0]: https://github.com/jrmmhm/omarchy-pocket/releases/tag/v0.7.0
 [0.6.2]: https://github.com/jrmmhm/omarchy-pocket/releases/tag/v0.6.2
 [0.6.1]: https://github.com/jrmmhm/omarchy-pocket/releases/tag/v0.6.1
