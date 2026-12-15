@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The tooltip is two lines instead of three.** It reads `Pocket · 2 widgets`
+  and `LMB pin · RMB lock`, and the hints still change with the state
+  (`LMB unpin`, `RMB unlock`). It no longer says "on this screen".
+  [Decision 0030](docs/decisions/0030-the-tooltip-says-it-in-two-lines.md)
+  owns the wording.
 - **The README is short again.** It now covers what Pocket does, how to install
   and use it, and the few things worth knowing, in the shape larger projects
   use. Everything it said before is kept, word for word, in

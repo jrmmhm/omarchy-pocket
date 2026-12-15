@@ -279,9 +279,12 @@ cascade. Deliberately not a chevron: the tray sits in the same section doing a
 visually similar thing, and two identical glyphs beside each other are two
 things nobody can tell apart.
 
-The tooltip says what the two clicks do, directly under its first line, and
-what each would do *next* — `Left click: pin it open on this screen` becomes
-`Left click: release the pin` once it is pinned.
+The tooltip says what the two clicks do, in one line directly under its first,
+and what each would do *next*: `LMB pin · RMB lock` becomes
+`LMB unpin · RMB lock` once it is pinned, and `RMB unlock` once it is locked.
+`LMB` and `RMB` are the left and right mouse button.
+[Decision 0030](decisions/0030-the-tooltip-says-it-in-two-lines.md) has why
+it is written that way.
 
 **Left-click the mark to pin it open**, click again to release. That is the way
 out of the cases where no leave event is ever coming — a workspace switch that
@@ -495,7 +498,7 @@ A few things change your first hour with it:
 - **The tooltip is a snapshot.** The bar reads a widget's tooltip once, when the
   pointer arrives, and does not update it while the pointer stays. So the lines
   that describe a state your pointer just caused — "Pocket open", "Pocket
-  pinned open", "Pocket locked shut" and the click hints that go with them —
+  pinned open", "Pocket locked" and the click hints that go with them —
   appear the *next* time you point at the mark, not the moment they become true.
 
 </details>
