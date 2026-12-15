@@ -13,7 +13,7 @@
 
 </div>
 
-![The pocket opening as the pointer arrives, the tray beside it sliding aside, and folding up again when it leaves](docs/pocket-demo.gif)
+![The pocket opening as the pointer arrives, with its two-line tooltip, and folding up again when it leaves](docs/pocket-demo.gif)
 
 Every tool you install puts another icon on your Omarchy bar, and past a dozen
 you stop reading it and start hunting through it. Pocket gives the bar a
