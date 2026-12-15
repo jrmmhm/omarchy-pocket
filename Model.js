@@ -1143,24 +1143,27 @@ function describe(state) {
     // or not it is locked, and this line describes what is on screen.
     lines.push("Pocket pinned open")
   } else if (s.locked) {
-    lines.push("Pocket locked shut — holding " + held + " widget" + (held === 1 ? "" : "s"))
+    lines.push("Pocket locked · " + held + " widget" + (held === 1 ? "" : "s"))
   } else if (s.expanded) {
     lines.push("Pocket open")
   } else {
-    lines.push("Pocket holding " + held + " widget" + (held === 1 ? "" : "s"))
+    // "widgets", not "hidden": the host reads this once, as the pointer
+    // arrives, and that pointer is what opens the pocket (docs/decisions/0030).
+    lines.push("Pocket · " + held + " widget" + (held === 1 ? "" : "s"))
   }
 
-  // What the two buttons do, directly under the first line — the one thing on
-  // the mark nothing else explains. Each names what THIS click would do next,
-  // so the line changes with the state. Not on an empty pocket, where neither
-  // does anything worth saying, unless one of them is what is holding it. The
-  // right click is left out where it cannot write (`lockable`), because a hint
-  // for a click that does nothing is a hint that lies. Both say "on this
-  // screen", because that is all either of them reaches (docs/decisions/0021).
+  // What the two buttons do, in one line directly under the first — the one
+  // thing on the mark nothing else explains. Each part names what THAT button
+  // would do next, so the line changes with the state. Not on an empty pocket,
+  // where neither does anything worth saying, unless one of them is what is
+  // holding it. The right button is left out where it cannot write
+  // (`lockable`), even as the unlock of a lock set by hand, because a hint for
+  // a click that does nothing is a hint that lies. docs/decisions/0030 has why
+  // it reads "LMB pin · RMB lock" and no longer names the screen.
   if (!unknown && (held > 0 || s.pinned || s.locked)) {
-    lines.push("Left click: " + (s.pinned ? "release the pin" : "pin it open on this screen"))
-    if (s.lockable !== false)
-      lines.push("Right click: " + (s.locked ? "unlock" : "lock it shut on this screen"))
+    var hints = [s.pinned ? "LMB unpin" : "LMB pin"]
+    if (s.lockable !== false) hints.push(s.locked ? "RMB unlock" : "RMB lock")
+    lines.push(hints.join(" · "))
   }
   // Ahead of the rejected line, because it is the earlier failure: these
   // entries never became an id at all, so nothing downstream had anything to

@@ -293,10 +293,14 @@ check("an unreadable fraction takes no room", re(40, NaN), 0)
 check("the empty pocket's line, verbatim",
   Model.describe({ members: [] }),
   "Pocket is empty — drag a widget onto it, or set `members` on its bar entry")
-contains("collapsed pocket names its size",
-  Model.describe({ members: ["a", "b"] }), "holding 2 widgets")
+// The count says how many widgets the pocket holds, not how many are hidden:
+// the host reads the tooltip once, as the pointer arrives, and that same
+// pointer is what opens the pocket -- "hidden" would sit beside the widgets
+// sliding out.
+check("collapsed pocket names its size",
+  Model.describe({ members: ["a", "b"] }).split("\n")[0], "Pocket · 2 widgets")
 check("one member is singular",
-  Model.describe({ members: ["a"] }).split("\n")[0], "Pocket holding 1 widget")
+  Model.describe({ members: ["a"] }).split("\n")[0], "Pocket · 1 widget")
 
 // The first line must describe what is held, not what was configured. A tooltip
 // claiming three widgets directly above three lines saying none of them works
@@ -304,10 +308,10 @@ check("one member is singular",
 // appear.
 check("unusable members are not counted as held",
   Model.describe({ members: ["a", "b", "c"], missing: ["a"] }).split("\n")[0],
-  "Pocket holding 2 widgets")
+  "Pocket · 2 widgets")
 check("a refused anchor is not counted as held",
   Model.describe({ members: ["a", "b"], anchored: ["b"] }).split("\n")[0],
-  "Pocket holding 1 widget")
+  "Pocket · 1 widget")
 check("nothing usable is said outright, not counted",
   Model.describe({ members: ["a", "b", "c"], missing: ["a", "b"], anchored: ["c"] }).split("\n")[0],
   "Pocket holding nothing — none of the widgets it names can be used")
@@ -316,51 +320,62 @@ check("a configured but unusable pocket does not claim to be open",
   "Pocket holding nothing — none of the widgets it names can be used")
 check("a member in another section still counts as held",
   Model.describe({ members: ["a", "b"], foreign: ["b"] }).split("\n")[0],
-  "Pocket holding 2 widgets")
-// The two clicks, spelled out directly under the first line and verbatim,
-// because they are the only explanation of the mark anywhere on the bar. Each
-// line says what that click would do next, so the text follows the state.
+  "Pocket · 2 widgets")
+// The two clicks, in one line directly under the first and verbatim, because
+// they are the only explanation of the mark anywhere on the bar. Each part says
+// what that button would do next, so the text follows the state.
+// docs/decisions/0030 has the shape.
 check("a collapsed pocket explains both clicks",
   Model.describe({ members: ["a", "b"] }),
-  "Pocket holding 2 widgets\nLeft click: pin it open on this screen\nRight click: lock it shut on this screen")
+  "Pocket · 2 widgets\nLMB pin · RMB lock")
 check("an open pocket offers the pin",
   Model.describe({ members: ["a"], expanded: true }),
-  "Pocket open\nLeft click: pin it open on this screen\nRight click: lock it shut on this screen")
+  "Pocket open\nLMB pin · RMB lock")
 check("a pinned pocket offers the release, and says it is pinned",
   Model.describe({ members: ["a"], expanded: true, pinned: true }),
-  "Pocket pinned open\nLeft click: release the pin\nRight click: lock it shut on this screen")
+  "Pocket pinned open\nLMB unpin · RMB lock")
 check("a locked pocket says so and offers the unlock",
   Model.describe({ members: ["a", "b"], locked: true }),
-  "Pocket locked shut — holding 2 widgets\nLeft click: pin it open on this screen\nRight click: unlock")
+  "Pocket locked · 2 widgets\nLMB pin · RMB unlock")
 check("a locked pocket holding one widget is singular",
   Model.describe({ members: ["a"], locked: true }).split("\n")[0],
-  "Pocket locked shut — holding 1 widget")
+  "Pocket locked · 1 widget")
 // The pin wins over the lock on screen, so the first line follows the pin --
 // and the right click still has to say it would unlock, or the lock is
 // invisible for as long as the pin holds.
 check("a pinned locked pocket is described as pinned, and can still be unlocked",
   Model.describe({ members: ["a"], expanded: true, pinned: true, locked: true }),
-  "Pocket pinned open\nLeft click: release the pin\nRight click: unlock")
-// A right click that cannot write does nothing, so it is not offered.
+  "Pocket pinned open\nLMB unpin · RMB unlock")
+// A right click that cannot write does nothing, so it is not offered -- not
+// even as the unlock of a lock set by hand, which that click could not lift.
 check("the right click is not offered where Pocket may not write",
   Model.describe({ members: ["a"], lockable: false }),
-  "Pocket holding 1 widget\nLeft click: pin it open on this screen")
+  "Pocket · 1 widget\nLMB pin")
+check("nor the unlock of a hand-set lock where Pocket may not write",
+  Model.describe({ members: ["a"], locked: true, lockable: false }),
+  "Pocket locked · 1 widget\nLMB pin")
 check("the hints come before every problem line",
-  Model.describe({ members: ["a", "b"], missing: ["b"] }).split("\n").slice(1, 4),
-  ["Left click: pin it open on this screen", "Right click: lock it shut on this screen", "Not on this bar: b"])
+  Model.describe({ members: ["a", "b"], missing: ["b"] }).split("\n").slice(1, 3),
+  ["LMB pin · RMB lock", "Not on this bar: b"])
 // Neither click does anything worth saying on an empty pocket or one that can
 // use nothing -- unless one of them is what is holding it, which the user has
-// to be able to undo.
+// to be able to undo. Asserted whole, not by searching for a word: a search for
+// one the hint line no longer uses stays green whatever the tooltip says.
 check("an empty pocket offers no clicks",
-  Model.describe({ members: [] }).indexOf("click"), -1)
+  Model.describe({ members: [] }),
+  "Pocket is empty — drag a widget onto it, or set `members` on its bar entry")
 check("an unusable pocket offers no clicks",
-  Model.describe({ members: ["a"], missing: ["a"] }).indexOf("click"), -1)
-contains("but a locked unusable pocket still offers the unlock",
-  Model.describe({ members: ["a"], missing: ["a"], locked: true }), "Right click: unlock")
-contains("and a pinned empty pocket the release",
-  Model.describe({ members: [], pinned: true }), "Left click: release the pin")
+  Model.describe({ members: ["a"], missing: ["a"] }),
+  "Pocket holding nothing — none of the widgets it names can be used\nNot on this bar: a")
+check("but a locked unusable pocket still offers the unlock",
+  Model.describe({ members: ["a"], missing: ["a"], locked: true }).split("\n")[1],
+  "LMB pin · RMB unlock")
+check("and a pinned empty pocket the release",
+  Model.describe({ members: [], pinned: true }).split("\n")[1],
+  "LMB unpin · RMB lock")
 check("a pocket that does not know its screen offers no clicks",
-  Model.describe({ members: ["a"], surfaceUnknown: true, locked: true }).indexOf("click"), -1)
+  Model.describe({ members: ["a"], surfaceUnknown: true, locked: true }),
+  "Pocket cannot tell which screen it is on — it is hiding nothing")
 
 // ------------------------------------------------------ per-screen state
 
@@ -476,8 +491,12 @@ check("a pocket that does not know its screen says so, verbatim",
 check("it does not claim its members are absent",
   Model.describe({ members: ["a"], missing: ["a"], surfaceUnknown: true }).indexOf("Not on this bar") === -1,
   true)
+// Whole, for the reason the click checks above give: the count reads
+// "Pocket · 2 widgets" now, and a search for "holding" would find nothing
+// whatever this line said.
 check("nor that it is holding them",
-  Model.describe({ members: ["a", "b"], surfaceUnknown: true }).indexOf("holding") === -1, true)
+  Model.describe({ members: ["a", "b"], surfaceUnknown: true }),
+  "Pocket cannot tell which screen it is on — it is hiding nothing")
 // The setting text is readable without a window; only the resolution is not.
 contains("a rejected id is still named without a screen",
   Model.describe({ members: [], rejected: ["../evil"], surfaceUnknown: true }), "Not a widget id: ../evil")
@@ -555,10 +574,10 @@ check("missing goes through the boundary",
 check("anchored goes through the boundary",
   Model.describe({ members: ["a"], anchored: [SMUGGLED] }).split("\n")[1],
   "Refused, it is the center anchor: a\\u003cb")
-// Line 4 rather than 2: a member in another section is still held, so the two
-// click hints come first. The other two above hold nothing and print none.
+// Line 3 rather than 2: a member in another section is still held, so the
+// click hint line comes first. The other two above hold nothing and print none.
 check("foreign goes through the boundary",
-  Model.describe({ members: ["a"], foreign: [SMUGGLED] }).split("\n")[3],
+  Model.describe({ members: ["a"], foreign: [SMUGGLED] }).split("\n")[2],
   "In another section, so hiding it looks arbitrary: a\\u003cb")
 
 // The line the whole thing hangs on. mightBeRichText() reads no further than
@@ -574,9 +593,9 @@ check("and the first line in particular carries none",
   /[<>&]/.test(hostileTooltip.split("\n")[0]), false)
 
 // A value carrying a line break used to forge a whole tooltip line, and the
-// line it forged was one of Pocket's own warnings. Four lines are Pocket's
-// own: the first, the two click hints, and the one naming the rejected ids.
-check("a value cannot forge a line", hostileTooltip.split("\n").length, 4)
+// line it forged was one of Pocket's own warnings. Three lines are Pocket's
+// own: the first, the click hints, and the one naming the rejected ids.
+check("a value cannot forge a line", hostileTooltip.split("\n").length, 3)
 check("nor smuggle the warning it forged",
   hostileTooltip.indexOf("\nA second Pocket entry exists"), -1)
 

@@ -496,8 +496,10 @@ QtObject {
           function () { return p.liveScreenKey === Model.screenKey(win.screen) }, true)
     probe("a screen without a name gives no key", function () { return p.screenKey }, "")
     probe("so nothing per-screen is kept", function () { return p.persistsScreenState }, false)
+    // The whole hint line, not a search for a word it might not use: this is
+    // the one place `lockable: false` is read through the host's own button.
     probe("and the right click is not offered",
-          function () { return harness.tip().indexOf("Right click") }, -1)
+          function () { return harness.tip().split("\n")[1] }, "LMB pin")
     harness.button().triggerPress(Qt.RightButton)
     probe("nor does it write", function () { return harness.fakeShell.inlineWrites }, 0)
     harness.button().triggerPress(Qt.LeftButton)
@@ -516,9 +518,8 @@ QtObject {
     probe("its button is the host's, with the press the host calls",
           function () { return typeof harness.button().triggerPress }, "function")
     probe("the tooltip explains both clicks under the first line",
-          function () { return harness.tip().split("\n").slice(0, 3).join("|") },
-          "Pocket holding 1 widget|Left click: pin it open on this screen"
-          + "|Right click: lock it shut on this screen")
+          function () { return harness.tip().split("\n").slice(0, 2).join("|") },
+          "Pocket · 1 widget|LMB pin · RMB lock")
 
     memberSlot.hovered = true
     probe("unlocked, the pointer on a member opens it", function () { return p.expanded }, true)
@@ -534,8 +535,8 @@ QtObject {
     probe("locking folds at once, pointer or not", function () { return p.expanded }, false)
     probe("the locked mark is dimmed", function () { return harness.button().dimmed }, true)
     probe("the tooltip says it is locked and offers the unlock",
-          function () { return harness.tip().split("\n").slice(0, 3).join("|") },
-          "Pocket locked shut — holding 1 widget|Left click: pin it open on this screen|Right click: unlock")
+          function () { return harness.tip().split("\n").slice(0, 2).join("|") },
+          "Pocket locked · 1 widget|LMB pin · RMB unlock")
 
     memberSlot.hovered = false
     memberSlot.hovered = true
@@ -561,8 +562,8 @@ QtObject {
     probe("so it is still locked", function () { return p.locked }, true)
     probe("a pinned mark is not dimmed", function () { return harness.button().dimmed }, false)
     probe("the first line follows the pin, the right click still unlocks",
-          function () { return harness.tip().split("\n").slice(0, 3).join("|") },
-          "Pocket pinned open|Left click: release the pin|Right click: unlock")
+          function () { return harness.tip().split("\n").slice(0, 2).join("|") },
+          "Pocket pinned open|LMB unpin · RMB unlock")
 
     harness.button().triggerPress(Qt.MiddleButton)
     probe("a middle click is the left click, as it always was", function () { return p.pinned }, false)
